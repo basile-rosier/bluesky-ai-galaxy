@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw posts contain text and user ids: never publish them
+data/raw/
+*.jsonl
