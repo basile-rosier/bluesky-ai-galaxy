@@ -28,6 +28,10 @@ OVERLAP = 5 * SECOND
 # With no cursor, the stream would start live and the script would stop at once.
 FIRST_RUN_LOOKBACK = 5 * 60 * SECOND
 
+# Bluesky only keeps about 37 hours of stream. With an older cursor, it gives no
+# error: it silently starts later. Beyond this delay, we report missing data.
+MAX_GAP = 60 * SECOND
+
 
 def load_cursor(start):
     """Return the time_us to resume from."""
@@ -57,6 +61,10 @@ def main():
             print(f"Catching up on {(start - cursor) / SECOND:.0f} seconds...")
             while True:
                 message = json.loads(ws.recv())
+                if last_time_us is None:  # first message
+                    gap = message["time_us"] - cursor
+                    if gap > MAX_GAP:
+                        print(f"WARNING: gap of {gap / SECOND / 3600:.1f} hours")
                 last_time_us = message["time_us"]
 
                 if is_new_post(message):
