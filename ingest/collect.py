@@ -3,10 +3,12 @@
 Usage: python ingest/collect.py   (stops by itself once it reaches live)
 Requires: pip install -r requirements.txt
 
-Each run writes one file in data/raw/, which Git ignores.
+Each run writes one file in data/raw/, which Git ignores. Set the RAW_DIR
+environment variable to write somewhere else.
 """
 
 import json
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +18,8 @@ from websockets.sync.client import connect
 
 from filters import URL, is_about_ai, is_english, is_new_post
 
-RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
+DEFAULT_RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
+RAW_DIR = Path(os.environ.get("RAW_DIR") or DEFAULT_RAW_DIR)
 CURSOR_FILE = RAW_DIR / "cursor.txt"
 
 SECOND = 1_000_000  # Jetstream times are in microseconds
