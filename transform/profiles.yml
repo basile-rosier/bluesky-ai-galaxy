@@ -1,0 +1,8 @@
+# Local DuckDB file, created on first run (ignored by git).
+bluesky_ai_galaxy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: bluesky.duckdb
+      threads: 4

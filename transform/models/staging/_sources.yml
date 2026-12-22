@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: bluesky
+    description: >
+      Raw English Bluesky posts about AI, one JSONL file per run of
+      ingest/collect.py. They live in the private repository bluesky-ai-raw,
+      cloned next to this one: run "git pull" there to get the latest posts.
+    tables:
+      - name: posts
+        description: >
+          One row per collected post. Consecutive files overlap by a few
+          seconds, so some posts appear twice.
+        config:
+          external_location: "read_ndjson_auto('../../bluesky-ai-raw/data/*.jsonl')"

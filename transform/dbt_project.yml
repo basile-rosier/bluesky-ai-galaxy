@@ -1,0 +1,11 @@
+name: bluesky_ai_galaxy
+version: "1.0.0"
+profile: bluesky_ai_galaxy
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  bluesky_ai_galaxy:
+    staging:
+      +materialized: view

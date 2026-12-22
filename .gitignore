@@ -231,3 +231,4 @@ data/raw/
 *.duckdb.wal
 transform/target/
 transform/logs/
+.user.yml

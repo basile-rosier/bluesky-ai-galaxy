@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_bluesky__posts
+    description: One row per Bluesky post, renamed, typed and without duplicates.
+    columns:
+      - name: post_id
+        description: >
+          Author and record key, as "did/rkey". The record key alone is only
+          unique for one author.
+        data_tests:
+          - unique
+          - not_null
+      - name: author_id
+        description: Permanent identifier (DID) of the author.
+      - name: post_text
+        description: Text of the post.
+      - name: posted_at
+        description: Time at which Jetstream received the post, in UTC.
