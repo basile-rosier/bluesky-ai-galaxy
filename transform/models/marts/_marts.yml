@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: mart_activity_hourly
+    description: >
+      One row per hour with at least one post about AI. Contains no text and no
+      author id, so it can be published.
+    columns:
+      - name: activity_hour
+        description: Start of the hour, in UTC.
+        data_tests:
+          - unique
+          - not_null
+      - name: posts
+        description: Number of posts, repeated ones included.
+      - name: authors
+        description: >
+          Number of distinct authors. Better than posts to measure a surge: a
+          spammer counts for 1, however many messages they send.
+      - name: repeated_posts
+        description: Number of posts with is_repeat true.

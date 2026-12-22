@@ -9,3 +9,7 @@ models:
   bluesky_ai_galaxy:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

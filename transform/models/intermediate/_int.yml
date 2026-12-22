@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_posts_flagged
+    description: >
+      One row per post, with spam flags. No post is removed. Contains texts and
+      author ids: never publish it.
+    columns:
+      - name: post_id
+        description: Author and record key, as "did/rkey".
+        data_tests:
+          - unique
+          - not_null
+      - name: author_id
+        description: Permanent identifier (DID) of the author.
+      - name: post_text
+        description: Text of the post.
+      - name: posted_at
+        description: Time at which Jetstream received the post, in UTC.
+      - name: normalized_text
+        description: >
+          Text in lowercase, without links, with each number replaced by 0 and
+          spaces reduced. Used to find near-identical posts.
+      - name: is_repeat
+        description: >
+          True from the second time the same author posts the same
+          normalized_text. The first one stays false.
+      - name: is_empty
+        description: True if nothing is left after cleaning, e.g. a post that is only a link.
+      - name: is_heavy_author
+        description: True if the author has 20 posts or more on that UTC day.
