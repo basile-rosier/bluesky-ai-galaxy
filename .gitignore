@@ -225,3 +225,9 @@ __marimo__/
 # Raw posts contain text and user ids: never publish them
 data/raw/
 *.jsonl
+
+# dbt and DuckDB: the local database contains the raw posts
+*.duckdb
+*.duckdb.wal
+transform/target/
+transform/logs/
