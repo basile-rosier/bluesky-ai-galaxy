@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%2305060d'/%3E%3Ccircle cx='5' cy='6' r='2.5' fill='%234fa8ff'/%3E%3Ccircle cx='11' cy='7' r='2' fill='%23ff7a4d'/%3E%3Ccircle cx='8' cy='12' r='1.5' fill='%233fe0b0'/%3E%3C/svg%3E">
 <style>
 :root {
-  --bg: #05060d;
+  --bg: #04050c;
   --ink: #e9ecf8;
   --mute: #9aa2bf;
   --line: #ffffff24;
@@ -48,7 +48,9 @@ button:focus-visible, a:focus-visible {
   top: 0;
   white-space: nowrap;
   font-size: 13px;
-  text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg), 0 1px 2px var(--bg);
+  color: var(--color);
+  text-shadow: 0 0 3px var(--bg), 0 0 9px var(--bg);
+  will-change: transform; /* moved every frame: keep the drawn text */
   transition: opacity .25s;
   opacity: 0;
 }
@@ -90,13 +92,38 @@ aside {
   right: 0;
   top: 0;
   bottom: 104px;
-  width: 270px;
-  padding: 18px 10px 8px 18px;
+  width: 312px;
+  padding: 18px 10px 8px 26px;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(90deg, transparent, #05060de0 22%);
+  background: linear-gradient(90deg, transparent, #04050ce6 16%);
 }
-aside h2 { margin: 0 0 8px 4px; font-size: 12px; font-weight: 400; color: var(--mute); }
+aside h2 { margin: 0 0 6px 4px; font-size: 15px; font-weight: 600; }
+.moment {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  column-gap: 8px;
+  width: 100%;
+  padding: 5px 4px;
+  border-radius: 6px;
+  text-align: left;
+}
+.moment:hover { background: #ffffff12; }
+.moment b { grid-row: span 2; align-self: center; font-size: 18px; font-weight: 600; color: var(--color); }
+.moment small { color: var(--mute); font-size: 12px; }
+#moments { margin-bottom: 16px; }
+#search {
+  margin: 0 8px 8px 4px;
+  padding: 6px 12px;
+  font: inherit;
+  color: inherit;
+  background: #ffffff0d;
+  border: 1px solid #ffffff40;
+  border-radius: 20px;
+}
+#search::placeholder { color: var(--mute); }
+#search:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.topic svg { flex: none; width: 52px; height: 16px; margin: 0 8px; }
 #families { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
 .family { padding: 3px 8px; border: 1px solid var(--line); border-radius: 20px; font-size: 12px; }
 .family[aria-pressed=false] { opacity: .45; }
@@ -120,7 +147,7 @@ aside h2 { margin: 0 0 8px 4px; font-size: 12px; font-weight: 400; color: var(--
 .topic:hover { background: #ffffff12; }
 .topic[aria-pressed=true] { background: #ffffff22; color: #fff; }
 .topic .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.topic .count { color: var(--mute); font-variant-numeric: tabular-nums; font-size: 12px; }
+.topic .count { min-width: 34px; text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; font-size: 12px; }
 
 /* Card of the selected topic */
 #card {
@@ -136,6 +163,12 @@ aside h2 { margin: 0 0 8px 4px; font-size: 12px; font-weight: 400; color: var(--
 #card h2 { margin: 0 24px 4px 0; font-size: 18px; font-weight: 600; }
 #card p { margin: 0; color: #b4bbd4; }
 #card p + p { margin-top: 6px; }
+#card h2 { color: var(--color); }
+#card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#tour-step { margin-bottom: 4px !important; font-size: 12px; }
+.main { background: #fff; color: var(--bg); }
+.main:hover { background: #dfe4f5; }
+#whole { font-size: 12px; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; }
 #card-close { position: absolute; right: 8px; top: 8px; padding: 2px 8px; color: var(--mute); }
 
 /* Timeline */
@@ -177,7 +210,8 @@ footer {
 #time::-moz-range-thumb { width: 2px; height: 52px; border: 0; }
 #axis { position: relative; height: 20px; color: var(--mute); font-size: 12px; }
 #axis span { position: absolute; top: 2px; white-space: nowrap; }
-#clock { width: 132px; text-align: right; font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+footer > div:last-child { text-align: right; }
+#clock { width: 132px; font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 #clock small { display: block; color: var(--mute); font-size: 12px; }
 
 /* Loading and error messages */
@@ -221,6 +255,7 @@ dialog p { margin: 0 0 10px; color: #c6cce2; }
   }
   #close-topics { align-self: flex-end; margin-bottom: 8px; }
   .topic { padding: 9px 8px 9px 4px; }
+  .moment { padding: 8px 4px; }
   .family { padding: 6px 10px; }
   #card { left: 16px; right: 16px; width: auto; bottom: 104px; }
   footer { left: 16px; right: 16px; gap: 10px; }
@@ -242,6 +277,7 @@ dialog p { margin: 0 0 10px; color: #c6cce2; }
       <button type="button" data-mode="1" aria-pressed="true">3D</button>
       <button type="button" data-mode="0" aria-pressed="false">2D</button>
     </div>
+    <button type="button" id="open-tour" class="pill main">Visite guidée</button>
     <button type="button" id="open-topics" class="pill" aria-controls="panel" aria-expanded="false">Sujets</button>
     <button type="button" id="open-about" class="pill">À propos</button>
   </div>
@@ -250,15 +286,23 @@ dialog p { margin: 0 0 10px; color: #c6cce2; }
 
 <section id="card" aria-live="polite" hidden>
   <button type="button" id="card-close" aria-label="Fermer la fiche">✕</button>
+  <p id="tour-step" hidden></p>
   <h2></h2>
   <p id="card-counts"></p>
   <p id="card-peak"></p>
+  <div id="card-actions">
+    <button type="button" id="replay" class="pill">Revoir ce moment</button>
+    <button type="button" id="tour-next" class="pill main" hidden>Suivant</button>
+  </div>
 </section>
 
 <aside id="panel" aria-label="Sujets" hidden>
   <button type="button" id="close-topics" class="pill">Fermer</button>
-  <div id="families" role="group" aria-label="Filtrer par famille"></div>
+  <h2>Moments forts</h2>
+  <div id="moments"></div>
   <h2>Sujets, par nombre d'auteurs</h2>
+  <input id="search" type="search" placeholder="Chercher un sujet" aria-label="Chercher un sujet">
+  <div id="families" role="group" aria-label="Filtrer par famille"></div>
   <div id="topics"></div>
 </aside>
 
@@ -269,7 +313,7 @@ dialog p { margin: 0 0 10px; color: #c6cce2; }
     <input id="time" type="range" min="0" step="1" aria-label="Moment affiché">
     <div id="axis" aria-hidden="true"></div>
   </div>
-  <div id="clock"></div>
+  <div><div id="clock"></div><button type="button" id="whole" hidden>Tout afficher</button></div>
 </footer>
 
 <dialog id="about" aria-labelledby="about-title">
@@ -294,7 +338,7 @@ const TIME_ZONE = "Europe/Paris";
 const HOUR_MS = 3600 * 1000;
 
 // Same order as "families" in data.json.
-const FAMILY_COLORS = ["#ff7a4d", "#4fa8ff", "#ffd04f", "#ff3f7f", "#b08cff", "#3fe0b0"];
+const FAMILY_COLORS = ["#ff8052", "#58a6ff", "#ffc94a", "#ff4d8a", "#ad87ff", "#3fdcb0"];
 const NO_TOPIC = 255;
 const NO_TOPIC_COLOR = [0.42, 0.48, 0.68];
 
@@ -304,10 +348,16 @@ const MIN_PEAK_AUTHORS = 50;
 
 const MIN_ZOOM = 0.7;
 const MAX_ZOOM = 14;
+const NB_MOMENTS = 4;
+const TOUR_PAUSE = 11; // seconds on each stop
+const GAS_SCALE = 1 / 8; // the gas is blurry, so a small image is enough
+const GAS_POINTS = 15000; // points are shuffled: the first ones are a fair sample
 const PICK_SIZE = 25; // side of the square searched around the pointer, in pixels
 
 const $ = selector => document.querySelector(selector);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const plainText = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const slugOf = text => plainText(text).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const formatNumber = (value, digits = 0) =>
   value.toLocaleString("fr-FR", { maximumFractionDigits: digits });
 
@@ -424,7 +474,8 @@ uniform vec4 rotation;          // cos and sin of yaw, cos and sin of pitch
 uniform vec2 scale, offset;
 uniform float zoom, depth;      // depth: 0 in 2D, 1 in 3D
 uniform float playing, now, pointScale, exposure;
-uniform bool picking;
+uniform bool picking, gas;
+uniform float gasSize, gasStrength;
 uniform vec2 pickCenter, pickScale;
 
 out vec4 color;
@@ -477,18 +528,31 @@ void main() {
     return;
   }
 
+  // While time runs, the last hours shine and older posts fade without vanishing.
   float faint = noTopic || dimmed ? 1.0 : 0.0;
+  float recent = mix(1.0, mix(0.16, 1.1, exp(-max(age - 1.0, 0.0) / 1.3)), playing);
   float flash = playing * exp(-age / flashHours);
-  float alpha = mix(0.66, 0.2, faint) * mix(1.0, 0.3, playing) + flash * mix(1.0, 0.3, faint);
-  if (dimmed) alpha *= 0.14;
-  if (selected) alpha *= 1.6;
-  float fog = mix(1.0, clamp(1.05 + position.z * 0.62, 0.22, 1.7), depth);
-  alpha *= fog * mix(1.0, 0.72, depth) * smoothstep(0.06, 0.45, distance) * exposure;
+  float fog = mix(1.0, clamp(1.0 + position.z * 0.75, 0.15, 1.8), depth);
+  float near = smoothstep(0.06, 0.5, distance);
 
-  float size = mix(4.4, 2.6, faint) + 1.8 * random + 7.0 * flash + (selected ? 1.5 : 0.0);
+  if (gas) {
+    float weight = noTopic ? 0.10 : dimmed ? 0.03 : selected ? 5.0 : 1.0;
+    // Puffs of many sizes, the small ones denser: clouds get a texture.
+    float puff = mix(0.3, 1.5, pow(fract(random * 29.31), 2.0));
+    gl_PointSize = min(gasSize * 2.5, gasSize * puff * pow(3.0 / distance, 0.8));
+    color = vec4(style.rgb * style.rgb, weight * recent * fog * near * gasStrength / (0.25 + puff * puff));
+    return;
+  }
+
+  // Like real stars: many small ones, a few bright ones.
+  float rare = pow(fract(random * 13.73), 9.0);
+  float light = mix(0.50, 0.20, faint) * (0.55 + 2.6 * rare) * recent + flash * mix(1.6, 0.35, faint);
+  if (dimmed) light *= 0.22;
+  if (selected) light *= 1.35;
+  float size = mix(4.6, 3.2, faint) + mix(5.0, 1.5, faint) * rare + 9.0 * flash * (1.0 - 0.6 * faint);
   size *= pow(3.0 / distance, mix(0.45, 0.75, depth)) * mix(1.0, 0.85, depth);
-  gl_PointSize = pointScale * min(26.0, size);
-  color = vec4(mix(style.rgb, vec3(1.0), flash * 0.45), alpha);
+  gl_PointSize = pointScale * clamp(size, 1.5, 34.0);
+  color = vec4(mix(style.rgb, vec3(1.0), 0.35 * rare + 0.4 * min(flash, 1.0)), light * fog * near * exposure);
 }`;
 
 const FRAGMENT_SHADER = `#version 300 es
@@ -496,7 +560,7 @@ precision highp float;
 precision highp int;
 in vec4 color;
 flat in uint pickedTopic;
-uniform bool picking;
+uniform bool picking, gas;
 out vec4 result;
 void main() {
   if (picking) {
@@ -504,25 +568,91 @@ void main() {
     return;
   }
   float radius = length(gl_PointCoord - 0.5) * 2.0;
-  float glow = exp(-radius * radius * 4.5) * smoothstep(1.0, 0.7, radius);
-  result = vec4(color.rgb * color.a * glow, 1.0);
+  float glow = gas
+    ? exp(-radius * radius * 4.0)
+    : 1.5 * exp(-radius * radius * 14.0) + 0.22 * exp(-radius * radius * 3.0);
+  result = vec4(color.rgb * color.a * glow * smoothstep(1.0, 0.6, radius), 1.0);
+}`;
+
+const SCREEN_VERTEX_SHADER = `#version 300 es
+void main() {
+  vec2 corner = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0;
+  gl_Position = vec4(corner, 0.0, 1.0);
+}`;
+
+// Adds the stars and the gas, then compresses the light: dense groups stay
+// coloured instead of turning into white blobs.
+const SCREEN_FRAGMENT_SHADER = `#version 300 es
+precision highp float;
+uniform sampler2D stars, gas;
+uniform vec2 screen;
+out vec4 result;
+
+// Smooth enlargement (cubic B-spline): the gas image is small.
+vec3 readGas(vec2 uv) {
+  vec2 size = vec2(textureSize(gas, 0));
+  vec2 at = uv * size - 0.5;
+  vec2 f = fract(at);
+  at -= f;
+  vec2 w0 = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0;
+  vec2 w1 = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0;
+  vec2 w3 = f * f * f / 6.0;
+  vec2 w2 = 1.0 - w0 - w1 - w3;
+  vec2 g0 = w0 + w1, g1 = w2 + w3;
+  vec2 p0 = (at - 0.5 + w1 / g0) / size, p1 = (at + 1.5 + w3 / g1) / size;
+  return g0.y * (g0.x * texture(gas, p0).rgb + g1.x * texture(gas, vec2(p1.x, p0.y)).rgb)
+       + g1.y * (g0.x * texture(gas, vec2(p0.x, p1.y)).rgb + g1.x * texture(gas, p1).rgb);
+}
+
+// Thin gas stays faint and only the heart of a cloud shines: no flat patches.
+vec3 softenGas(vec3 light) {
+  float peak = max(light.r, max(light.g, light.b)) + 1e-5;
+  float amount = peak / (peak + 4.0);
+  vec3 tint = light / peak;
+  return mix(tint, vec3(1.0), 0.18 * amount * amount) * 0.7 * pow(amount, 1.25);
+}
+
+vec3 compress(vec3 light, float top) {
+  float peak = max(light.r, max(light.g, light.b)) + 1e-5;
+  return light / peak * top * (1.0 - exp(-peak / top));
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / screen;
+  vec3 light = compress(texture(stars, uv).rgb, 1.0) + softenGas(readGas(uv));
+  vec3 color = vec3(0.014, 0.018, 0.043) + light;
+  color *= 1.0 - 0.35 * smoothstep(0.35, 0.95, length(uv - 0.5));
+  // A little noise hides the steps in dark gradients.
+  color += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
+  result = vec4(color, 1.0);
 }`;
 
 /** Return the functions that draw the map, or null without WebGL2. */
 function createRenderer(canvas, data) {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
-  if (!gl) return null;
+  // Needed to add up more light than a screen can show.
+  const compactLight = gl && gl.getExtension("EXT_color_buffer_float");
+  if (!compactLight && !(gl && gl.getExtension("EXT_color_buffer_half_float"))) return null;
 
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX_SHADER], [gl.FRAGMENT_SHADER, FRAGMENT_SHADER]]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program, shader);
+  function createProgram(vertexSource, fragmentSource) {
+    const result = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(result, shader);
+    }
+    gl.linkProgram(result);
+    if (!gl.getProgramParameter(result, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(result));
+    return result;
   }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  const program = createProgram(VERTEX_SHADER, FRAGMENT_SHADER);
+  const screenProgram = createProgram(SCREEN_VERTEX_SHADER, SCREEN_FRAGMENT_SHADER);
+  gl.useProgram(screenProgram);
+  gl.uniform1i(gl.getUniformLocation(screenProgram, "stars"), 1);
+  gl.uniform1i(gl.getUniformLocation(screenProgram, "gas"), 2);
+  const screenSize = gl.getUniformLocation(screenProgram, "screen");
   gl.useProgram(program);
 
   const uniforms = {};
@@ -541,6 +671,31 @@ function createRenderer(canvas, data) {
   addAttribute("spacePosition", data.xyz, 3, true);
   addAttribute("slot", data.slot, 1, false);
   addAttribute("topic", data.topic, 1, false);
+
+  /** An image that can hold very bright values, kept on its own texture unit. */
+  function createLightImage(unit) {
+    const texture = gl.createTexture();
+    const buffer = gl.createFramebuffer();
+    const image = { buffer, width: 0, height: 0 };
+    image.resize = (width, height) => {
+      if (image.width === width && image.height === height) return;
+      Object.assign(image, { width, height });
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      // The compact format has no transparency and is twice as light.
+      if (compactLight) gl.texImage2D(gl.TEXTURE_2D, 0, gl.R11F_G11F_B10F, width, height, 0, gl.RGB, gl.HALF_FLOAT, null);
+      else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.HALF_FLOAT, null);
+      for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE);
+      for (const filter of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, filter, gl.LINEAR);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, buffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+      gl.activeTexture(gl.TEXTURE0);
+    };
+    return image;
+  }
+  const starsImage = createLightImage(1);
+  const gasImage = createLightImage(2);
+  const gasCount = Math.min(data.posts, GAS_POINTS);
 
   const styles = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, styles);
@@ -589,13 +744,29 @@ function createRenderer(canvas, data) {
     },
 
     draw(view) {
+      starsImage.resize(canvas.width, canvas.height);
+      gasImage.resize(Math.ceil(view.width * GAS_SCALE), Math.ceil(view.height * GAS_SCALE));
       setView(view);
       gl.uniform1i(uniform("picking"), 0);
-      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(uniform("gasSize"), 92 * GAS_SCALE * view.spread);
+      gl.uniform1f(uniform("gasStrength"), 0.035 * 56000 / gasCount);
       gl.enable(gl.BLEND);
-      gl.clearColor(0.02, 0.024, 0.051, 1);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.POINTS, 0, data.posts);
+      gl.clearColor(0, 0, 0, 0);
+      for (const [image, isGas, count] of [[gasImage, 1, gasCount], [starsImage, 0, data.posts]]) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, image.buffer);
+        gl.viewport(0, 0, image.width, image.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform1i(uniform("gas"), isGas);
+        gl.drawArrays(gl.POINTS, 0, count);
+      }
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.disable(gl.BLEND);
+      gl.useProgram(screenProgram);
+      gl.uniform2f(screenSize, canvas.width, canvas.height);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.useProgram(program);
     },
 
     /** Return the topic closest to a position on screen, or -1. */
@@ -651,6 +822,13 @@ function startPage(data) {
   const colorOf = topic => FAMILY_COLORS[topic.family % FAMILY_COLORS.length];
   const byAuthors = topics.map((_, i) => i).sort((a, b) => topics[b].authors - topics[a].authors);
   const largestShare = topics.map(topic => Math.max(...topic.author_share));
+  const peaks = topics.map(topic => findPeak(topic, data.authors_per_hour));
+  // The biggest peaks, but only one per moment: neighbouring topics often rise together.
+  const moments = [];
+  for (const i of byAuthors.filter(i => peaks[i]).sort((a, b) => peaks[b].ratio - peaks[a].ratio)) {
+    if (moments.length === NB_MOMENTS) break;
+    if (moments.every(other => Math.abs(peaks[other].hour - peaks[i].hour) >= PEAK_WINDOW)) moments.push(i);
+  }
   const largestHour = Math.max(...data.authors_per_hour);
 
   const hiddenFamilies = new Set();
@@ -658,21 +836,27 @@ function startPage(data) {
   let hovered = -1;
   let time = hours; // hours since the start, from 0 to hours
   let playing = false;
+  let playEnd = hours;
+  let playSpeed = 0; // hours per second
+  let tourStep = -1; // -1 when no tour is running
+  let tourTime = 0;
   let playingLook = 0; // goes smoothly from 0 to 1 when time is not at the end
   let ticks = [];
   let obstacles = [];
   let width, height, pixelRatio;
 
   // The camera moves smoothly towards its goal. depth: 0 in 2D, 1 in 3D.
-  const camera = { x: 0, y: 0, z: 0, zoom: 1, depth: 1, yaw: 0.5, pitch: 0.25 };
+  const camera = { x: 0, y: 0, z: 0, zoom: 1, depth: 1, yaw: -0.5, pitch: 0.5 };
   const goal = { x: 0, y: 0, z: 0, zoom: 1.35, depth: 1 };
   let idleTime = 0;
+  let introTime = reducedMotion.matches ? 0 : 3.5; // seconds left of the opening flight
+  if (introTime) camera.zoom = 0.45;
 
   const renderer = createRenderer(canvas, data);
 
   // ------------------------------------------------------------ Camera
 
-  const sideWidth = () => (narrowScreen.matches ? 0 : 250);
+  const sideWidth = () => (narrowScreen.matches ? 0 : 290);
   let view = null;
 
   function updateView(now = 0) {
@@ -688,7 +872,8 @@ function startPage(data) {
       pointScale: pixelRatio * clamp(size / 380, 0.55, 1), // smaller points on small screens
       rotation: [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)],
       scale: [stretched / (width / 2), size / (height / 2)],
-      offset: [-sideWidth() / width, 90 / height],
+      offset: [-sideWidth() / width, (narrowScreen.matches ? -40 : 90) / height],
+      spread: clamp(size / 380, 0.5, 1.2),
       playing: playingLook,
       flashHours: hoursPerSecond,
     };
@@ -749,7 +934,7 @@ function startPage(data) {
       return;
     }
     const [x, y, z] = goal.depth ? topics[selected].label_3d : [...topics[selected].label_2d, 0];
-    Object.assign(goal, { x, y, z, zoom: goal.depth ? 2.3 : 3.2 });
+    Object.assign(goal, { x, y, z, zoom: goal.depth ? 2.5 : 3.2 });
   }
 
   function setMode(depth) {
@@ -776,10 +961,14 @@ function startPage(data) {
     const label = document.createElement("div");
     label.className = "label";
     label.textContent = topic.name;
+    label.style.setProperty("--color", `color-mix(in srgb, ${colorOf(topic)} 35%, #fff)`);
+    // The more authors, the larger the name.
+    label.style.fontSize = `${12 + 8 * (topic.authors / topics[byAuthors[0]].authors) ** 0.8}px`;
     $("#labels").append(label);
     return label;
   });
   const labelWidths = labels.map(label => label.offsetWidth);
+  const labelHeights = labels.map(label => label.offsetHeight);
 
   function makeDot(color) {
     const dot = document.createElement("i");
@@ -803,6 +992,55 @@ function startPage(data) {
     $("#families").append(button);
   });
 
+  /** Small curve of a topic's share of authors, on its own scale. */
+  function makeCurve(topic) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const share = topic.author_share;
+    const smooth = share.map((_, i) => {
+      const around = share.slice(Math.max(0, i - 1), i + 2);
+      return around.reduce((a, b) => a + b, 0) / around.length;
+    });
+    const top = Math.max(...smooth) || 1;
+    const step = 52 / Math.max(1, smooth.length - 1);
+    path.setAttribute("d", `M0,16L${smooth.map((value, i) => `${(i * step).toFixed(1)},${(16 - value / top * 15).toFixed(1)}`).join("L")}L52,16Z`);
+    path.setAttribute("fill", colorOf(topic));
+    path.setAttribute("fill-opacity", "0.75");
+    svg.setAttribute("viewBox", "0 0 52 16");
+    svg.setAttribute("aria-hidden", "true");
+    svg.append(path);
+    return svg;
+  }
+
+  function describePeak(peak) {
+    const from = dateAt(peak.hour);
+    const to = dateAt(peak.hour + PEAK_WINDOW);
+    return `${longDay.format(from)}, de ${parisHour(from)}\u00a0h à ${parisHour(to)}\u00a0h`;
+  }
+
+  for (const i of moments) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "moment";
+    button.style.setProperty("--color", colorOf(topics[i]));
+    for (const [tag, text] of [
+      ["b", `×\u00a0${formatNumber(peaks[i].ratio, 1)}`],
+      ["span", topics[i].name],
+      ["small", describePeak(peaks[i])],
+    ]) {
+      const part = document.createElement(tag);
+      part.textContent = text;
+      button.append(part);
+    }
+    button.onclick = () => {
+      stopTour();
+      openPanel(false);
+      select(i);
+      showPeak(i);
+    };
+    $("#moments").append(button);
+  }
+
   const topicButtons = [];
   for (const i of byAuthors) {
     const topic = topics[i];
@@ -816,9 +1054,12 @@ function startPage(data) {
     const count = document.createElement("span");
     count.className = "count";
     count.textContent = formatNumber(topic.authors);
-    button.append(makeDot(colorOf(topic)), name, count);
+    button.append(makeDot(colorOf(topic)), name, makeCurve(topic), count);
     button.setAttribute("aria-label", `${topic.name}, ${formatNumber(topic.authors)} auteurs`);
+    button.onpointerenter = () => { hovered = i; };
+    button.onpointerleave = () => { hovered = -1; };
     button.onclick = () => {
+      stopTour();
       select(selected === i ? -1 : i);
       openPanel(false);
     };
@@ -827,9 +1068,57 @@ function startPage(data) {
   }
 
   function select(topic) {
+    // Closing a topic also leaves the moment that was shown with it.
+    if (topic < 0 && selected >= 0 && time < hours) {
+      setPlaying(false);
+      setTime(hours);
+    }
     selected = topic;
+    if (topic >= 0 && hiddenFamilies.has(topics[topic].family)) $("#families").children[topics[topic].family].click();
     moveCamera();
     updateTopics();
+    // The address can be shared to open the page on this topic.
+    history.replaceState(null, "", topic >= 0 ? `#${slugOf(topics[topic].name)}` : location.pathname + location.search);
+  }
+
+  /** Replay the hours around the peak of a topic. */
+  function showPeak(topic) {
+    const { hour } = peaks[topic];
+    const end = Math.min(hours, hour + PEAK_WINDOW);
+    if (reducedMotion.matches) {
+      setPlaying(false);
+      setTime(end);
+      return;
+    }
+    setTime(Math.max(0, hour - 2));
+    setPlaying(true, end, (end - time) / 6);
+  }
+
+  // ------------------------------------------------------------ Guided tour
+
+  function goToStop(step) {
+    if (step >= moments.length) {
+      stopTour();
+      select(-1);
+      return;
+    }
+    tourStep = step;
+    tourTime = 0;
+    select(moments[step]);
+    showPeak(moments[step]);
+  }
+
+  function stopTour() {
+    if (tourStep < 0) return;
+    tourStep = -1;
+    updateCard();
+  }
+
+  function searchTopics() {
+    const query = plainText($("#search").value.trim());
+    topics.forEach((topic, i) => {
+      topicButtons[i].hidden = hiddenFamilies.has(topic.family) || !plainText(topic.name).includes(query);
+    });
   }
 
   /** Show the current selection and filters everywhere. */
@@ -850,9 +1139,9 @@ function startPage(data) {
     renderer?.setStyles(styles);
 
     topics.forEach((topic, i) => {
-      topicButtons[i].hidden = hiddenFamilies.has(topic.family);
       topicButtons[i].setAttribute("aria-pressed", i === selected);
     });
+    searchTopics();
     updateCard();
     drawHistogram();
     measureObstacles();
@@ -865,16 +1154,18 @@ function startPage(data) {
     card.querySelector("h2").textContent = topic.name;
     $("#card-counts").textContent = `${formatNumber(topic.authors)} auteurs, ${formatNumber(topic.posts)} posts.`;
 
-    const peak = findPeak(topic, data.authors_per_hour);
-    if (!peak) {
-      $("#card-peak").textContent = "Moment fort : trop peu d'auteurs pour conclure.";
-      return;
-    }
-    const from = dateAt(peak.hour);
-    const to = dateAt(peak.hour + PEAK_WINDOW);
-    $("#card-peak").textContent =
-      `Moment fort : ${longDay.format(from)}, de ${parisHour(from)}\u00a0h à ${parisHour(to)}\u00a0h. ` +
-      `La part des auteurs qui en parlent y est ${formatNumber(peak.ratio, 1)} fois sa valeur médiane.`;
+    const peak = peaks[selected];
+    card.style.setProperty("--color", colorOf(topic));
+    $("#card-peak").textContent = peak
+      ? `Moment fort : ${describePeak(peak)}. La part des auteurs qui en parlent y est ${formatNumber(peak.ratio, 1)} fois sa valeur médiane.`
+      : "Moment fort : trop peu d'auteurs pour conclure.";
+    const touring = tourStep >= 0;
+    $("#replay").hidden = !peak;
+    $("#replay").textContent = touring ? "Revoir" : "Voir ce moment";
+    $("#card-actions").hidden = !peak && !touring;
+    $("#tour-step").hidden = $("#tour-next").hidden = !touring;
+    $("#tour-step").textContent = `Visite guidée, étape ${tourStep + 1} sur ${moments.length}`;
+    $("#tour-next").textContent = tourStep === moments.length - 1 ? "Terminer" : "Suivant";
   }
 
   /** Remember where the panels are, so that labels avoid them. */
@@ -904,16 +1195,18 @@ function startPage(data) {
         space[2] * camera.depth,
       ]);
       const half = labelWidths[i] / 2 + 7;
-      const box = { left: x - half, right: x + half, top: y - 13, bottom: y + 13 };
+      const box = { left: x - half, right: x + half, top: y - labelHeights[i] / 2 - 2, bottom: y + labelHeights[i] / 2 + 2 };
       if (distance < 0.15 || box.left < 0 || box.right > width || box.top < 0) continue;
       if (used.some(other => overlaps(box, other))) continue;
       used.push(box);
 
-      opacity[i] = 1 - camera.depth + camera.depth * clamp(0.85 + nearness * 0.6, 0.3, 1);
-      if (time < hours && largestShare[i] > 0) {
+      opacity[i] = 1 - camera.depth + camera.depth * clamp(0.9 + nearness * 0.5, 0.55, 1);
+      if (i === selected) {
+        opacity[i] = 1;
+      } else if (time < hours && largestShare[i] > 0) {
         opacity[i] *= 0.25 + 0.75 * topic.author_share[Math.floor(time)] / largestShare[i];
       }
-      labels[i].style.transform = `translate(${x - labelWidths[i] / 2}px, ${y - 10}px)`;
+      labels[i].style.transform = `translate(${x - labelWidths[i] / 2}px, ${y - labelHeights[i] / 2}px)`;
     }
     labels.forEach((label, i) => { label.style.opacity = opacity[i]; });
   }
@@ -928,6 +1221,7 @@ function startPage(data) {
     const clock = $("#clock");
     const small = document.createElement("small");
     const atEnd = time >= hours;
+    $("#whole").hidden = atEnd;
     small.textContent = atEnd ? "toute la période" : shortDay.format(dateAt(time));
     clock.replaceChildren(atEnd ? formatDuration(hours) : clockTime.format(dateAt(time)), small);
     timeInput.setAttribute("aria-valuetext", atEnd
@@ -935,9 +1229,11 @@ function startPage(data) {
       : `${longDay.format(dateAt(time))}, ${clockTime.format(dateAt(time))}`);
   }
 
-  function setPlaying(value) {
+  function setPlaying(value, end = hours, speed = hoursPerSecond) {
     playing = value;
-    if (playing && time >= hours) setTime(0);
+    playEnd = end;
+    playSpeed = speed;
+    if (playing && time >= end) setTime(0);
     $("#play").textContent = playing ? "❚❚" : "▶";
     $("#play").setAttribute("aria-label", playing ? "Pause" : "Lecture");
   }
@@ -949,6 +1245,10 @@ function startPage(data) {
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     context.clearRect(0, 0, boxWidth, boxHeight);
 
+    if (selected >= 0 && peaks[selected]) {
+      context.fillStyle = "#ffffff1f";
+      context.fillRect(peaks[selected].hour / hours * boxWidth, 0, PEAK_WINDOW / hours * boxWidth, boxHeight);
+    }
     context.fillStyle = "#ffffff30";
     for (const hour of ticks) context.fillRect(hour / hours * boxWidth, 0, 1, boxHeight);
 
@@ -1011,6 +1311,7 @@ function startPage(data) {
 
   canvas.addEventListener("pointerdown", event => {
     canvas.setPointerCapture(event.pointerId);
+    introTime = 0;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     canvas.classList.add("dragging");
     if (pointers.size === 1) {
@@ -1053,6 +1354,7 @@ function startPage(data) {
     const tolerance = event.pointerType === "mouse" ? 5 : 12;
     if (event.type !== "pointerup" || severalFingers || dragged > tolerance || event.button !== 0) return;
     const topic = pickAt(event.clientX, event.clientY);
+    stopTour();
     select(topic === selected ? -1 : topic);
   }
   canvas.addEventListener("pointerup", releasePointer);
@@ -1086,8 +1388,13 @@ function startPage(data) {
   addEventListener("keydown", event => {
     if (event.key !== "Escape" || $("#about").open) return;
     if (panel.classList.contains("open")) openPanel(false);
-    else if (selected >= 0) select(-1);
+    else if (selected >= 0) closeCard();
   });
+
+  function closeCard() {
+    stopTour();
+    select(-1);
+  }
 
   /** Only useful on small screens, where the list covers the map. */
   function openPanel(open) {
@@ -1102,9 +1409,15 @@ function startPage(data) {
   $("#open-topics").onclick = () => openPanel(true);
   $("#close-topics").onclick = () => openPanel(false);
   $("#open-about").onclick = () => $("#about").showModal();
-  $("#card-close").onclick = () => { select(-1); canvas.focus({ focusVisible: false }); };
-  $("#play").onclick = () => setPlaying(!playing);
+  $("#open-tour").onclick = () => { goToStop(0); $("#tour-next").focus({ focusVisible: false }); };
+  $("#tour-next").onclick = () => goToStop(tourStep + 1);
+  $("#replay").onclick = () => { tourTime = 0; showPeak(selected); };
+  $("#whole").onclick = () => { stopTour(); setPlaying(false); setTime(hours); $("#play").focus({ focusVisible: false }); };
+  $("#search").oninput = searchTopics;
+  $("#card-close").onclick = () => { closeCard(); canvas.focus({ focusVisible: false }); };
+  $("#play").onclick = () => { stopTour(); setPlaying(!playing); };
   timeInput.oninput = () => {
+    stopTour();
     setPlaying(false);
     setTime(timeInput.value / slotsPerHour);
   };
@@ -1137,12 +1450,17 @@ function startPage(data) {
     previousFrame = now;
 
     if (playing) {
-      setTime(time + Math.min(1.5, elapsed) * hoursPerSecond);
-      if (time >= hours) setPlaying(false);
+      setTime(Math.min(playEnd, time + Math.min(1.5, elapsed) * playSpeed));
+      if (time >= playEnd) setPlaying(false);
+    }
+    if (tourStep >= 0 && !still && !$("#about").open) {
+      tourTime += step;
+      if (tourTime > TOUR_PAUSE) goToStop(tourStep + 1);
     }
     playingLook += ((time < hours ? 1 : 0) - playingLook) * Math.min(1, step * 5);
 
-    const ease = still ? 1 : Math.min(1, step * 4.5);
+    const ease = still ? 1 : Math.min(1, step * (introTime > 0 ? 1.3 : 2.8));
+    introTime -= step;
     for (const axis of ["x", "y", "z", "zoom"]) camera[axis] += (goal[axis] - camera[axis]) * ease;
     const missing = goal.depth - camera.depth;
     camera.depth = still ? goal.depth : camera.depth + Math.sign(missing) * Math.min(Math.abs(missing), step * 0.8);
@@ -1171,7 +1489,7 @@ function startPage(data) {
   const from = dateAt(data.firstHour);
   const to = dateAt(data.lastHour);
   $("#intro").textContent =
-    `${formatNumber(data.posts)} posts en anglais sur l'IA, par ${formatNumber(data.authors)} auteurs, ` +
+    `Chaque point de lumière est un post en anglais sur l'IA : ${formatNumber(data.posts)} posts, ${formatNumber(data.authors)} auteurs, ` +
     `du ${fullDay.format(from)} à ${clockTime.format(from)} au ${fullDay.format(to)} à ${clockTime.format(to)} ` +
     "(heure de Paris).";
   $("#notice").textContent = SAMPLE_NOTICE;
@@ -1183,6 +1501,9 @@ function startPage(data) {
   setTime(hours);
   setMode(1);
   updateTopics();
+  const fromAddress = topics.findIndex(topic => slugOf(topic.name) === location.hash.slice(1));
+  if (fromAddress >= 0) select(fromAddress);
+  $("#open-tour").hidden = !moments.length || !renderer;
   addEventListener("resize", resize);
   narrowScreen.addEventListener("change", () => openPanel(false));
   canvas.addEventListener("webglcontextlost", () => {
