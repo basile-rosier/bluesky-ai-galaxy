@@ -232,3 +232,6 @@ data/raw/
 transform/target/
 transform/logs/
 .user.yml
+
+# Vectors computed from the raw posts
+data/work/
