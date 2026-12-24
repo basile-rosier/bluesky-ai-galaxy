@@ -1,0 +1,55 @@
+topic_id,keywords,name,family,hidden
+0,en het een met van aan que je op te,Autres langues,Usages et actu,yes
+1,claude,Chinois et japonais,Usages et actu,yes
+2,remote engineer jobs training hiring senior apply role new manager,Offres d'emploi IA,Usages et actu,yes
+3,pangram writing false text human people written ai words detector,"Pangram, détecteur de texte",Création,no
+4,pangram llm llms text classifier trained works training doesn does,Comment marche Pangram,Création,no
+5,genai people art just like using use games thing hate,Contre la GenAI,Opinions,no
+6,humanoid robotics robots figure robot loop ai tech,Listes de hashtags,Usages et actu,yes
+7,anthropic settlement paid check got company money doesn sure trying,Avis sur Anthropic,Entreprises et modèles,no
+8,anthropic agents metr internal independent rogue safety evaluator lied cheated,Agents hors de contrôle,Risques,no
+9,llm llms text writing words human written use write word,LLM et écriture,Création,no
+10,llms llm things think don experience people use work job,Débat sur les LLM,Opinions,no
+11,quantum crypto bitcoin zcash anthropic cryptography notes price research btc,Crypto et quantique,Usages et actu,no
+12,email emails spam mail send ai write getting just generated,E-mails et spam,Usages et actu,no
+13,nurses medical patient kaiser patients healthcare care cancer health strike,Santé et soignants,Société,no
+14,iran israel russian ukraine drone gaza military strike israeli killed,Actu internationale,Usages et actu,no
+15,claude code anthropic constitution max beta claudecode mistakes codex coding,Claude et Claude Code,Entreprises et modèles,no
+16,opus sonnet claude anthropic default pretraining retention released model models,Sortie d'Opus et Sonnet 5.6,Entreprises et modèles,no
+17,copyright theft training piracy copyrighted fair steal scams stolen scam,Droit d'auteur et vol,Création,no
+18,chatbot chat chatbots chats bot chatgpt talk talking ai app,Chatbots,Usages et actu,no
+19,chatgpt gemini chat google gpt helium ask asked phone installed,ChatGPT et Gemini,Usages et actu,no
+20,gpt openai ada astra voyager model cyber chatgpt access partners,Modèles GPT d'OpenAI,Entreprises et modèles,no
+21,openai wedding altman sam agents model daughter virtual poetry eim1,OpenAI dans l'actu,Entreprises et modèles,no
+22,generative gen ai use content games fuck used people uses,Débat sur l'IA générative,Opinions,no
+23,google search websites fewer deleted seo browser far traffic overviews,Recherche Google et sites web,Usages et actu,no
+24,year predictions artificial intelligence technology charts tech december prediction new,"Bilans 2026, prédictions 2027",Usages et actu,no
+25,slop ai fuck posting art like hate shit just post,« Slop »,Opinions,no
+26,bubble oracle burst debt financial crisis stock bursts market collapse,Bulle de l'IA,Entreprises et modèles,no
+27,music song songs video spotify lyrics listen aimusic ai pop,Musique et chansons,Création,no
+28,data centers center centres centre datacenters water power energy billion,Data centers,Société,no
+29,climate change energy emissions carbon water oil fossil power ai,Climat et énergie,Société,no
+30,nvidia chips nvda chip china huang jensen intel export market,Nvidia et les puces,Entreprises et modèles,no
+31,export chip china trump congress chips passed controls house advanced,Export de puces vers la Chine,Société,no
+32,month pendant friend january free costs price subscription shopping monthly,Prix et abonnements,Usages et actu,no
+33,aitools tools siri prompts app free prompt build smallbusiness business,Outils et astuces,Usages et actu,no
+34,agents agent agentic github ai aiagents code engineering coding systems,Agents et code,Usages et actu,no
+35,social media instagram account blocked posts block bot accounts facebook,Réseaux sociaux,Usages et actu,no
+36,students student cheating education schools school teachers college use ai,École et triche,Société,no
+37,writing words text human written write ai word list books,Écriture et écrivains,Création,no
+38,detectors detector detection accurate detect ai use tool don reliable,Détecteurs d'IA,Création,no
+39,food menus recipe restaurant posters generated menu small restaurants ai,Menus et affiches de restaurants,Création,no
+40,christmas aiart santa art merry holiday generated aiartcommunity toys snow,Noël et images IA,Usages et actu,no
+41,game games steam gaming dev devs play clone port making,Jeux vidéo,Création,no
+42,ads ad advertising commercials youtube commercial ai tv products seen,Publicités,Création,no
+43,cybersecurity cyber cyberattacks bank banks attacks security cash hacking microsoft,Cybersécurité,Risques,no
+44,laws trump regulation regulate liability companies law force protect memo,Régulation,Société,no
+45,anti hate people political ai pro don like talking project,Pro contre anti-IA,Opinions,no
+46,hands hand ai looks job real did person right say,Sans sujet clair,Usages et actu,yes
+47,use ai using code useful smarter garbage things good like,Faut-il utiliser l'IA ?,Opinions,no
+48,video videos youtube thumbnails thumbnail channel watching ai watch tiktok,Vidéos et YouTube,Création,no
+49,ai oh lol tell right,Réactions courtes,Opinions,no
+50,humanity kill capitalism nuclear ai humans world threat control destroy,Peur pour l'humanité,Risques,no
+51,companies jobs workers job hiring ai productivity labor employees market,Emploi et entreprises,Société,no
+52,image photo images photos photoshop picture generated pic ai tools,Photos suspectes,Création,no
+53,art artists artist ai draw make people work really arts,Art et artistes,Création,no
