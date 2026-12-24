@@ -9,7 +9,9 @@ models:
   bluesky_ai_galaxy:
     staging:
       +materialized: view
+    # A table, not a view: a view reads the .jsonl files through a relative path,
+    # so it would fail when opened from outside transform/.
     intermediate:
-      +materialized: view
+      +materialized: table
     marts:
       +materialized: table
